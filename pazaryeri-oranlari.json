@@ -1,0 +1,69 @@
+{
+  "version": "2026-12-08",
+  "rates": [
+    {
+      "name": "Trendyol",
+      "commissionPct": 21,
+      "fixedFee": 0,
+      "shippingCost": 49,
+      "range": "%11–21",
+      "note": "Komisyon alt kategoriye göre değişir: ev dekorasyon/biblo ~%21, hobi ~%20,5, sanat eseri ~%11. Kargo: 200 TL altı siparişte barem ücreti ~41 TL + KDV; daha pahalı siparişte desiye göre ~82 TL + KDV."
+    },
+    {
+      "name": "Dolap",
+      "commissionPct": 15,
+      "fixedFee": 0,
+      "shippingCost": 0,
+      "range": "%15–18",
+      "note": "Bireysel satıcı %15, profesyonel %18. 100 TL altı satışta komisyon sabit 20 TL. Kargo genelde alıcıya yansır."
+    },
+    {
+      "name": "Shopier",
+      "commissionPct": 7.19,
+      "fixedFee": 0.59,
+      "shippingCost": 0,
+      "range": "%3,59–7,19",
+      "note": "%5,99 + 0,49 TL ve bunların KDV’si. Aylık satış arttıkça oran düşer. Kargoyu siz anlaşırsınız."
+    },
+    {
+      "name": "Etsy",
+      "commissionPct": 15.27,
+      "fixedFee": 22,
+      "shippingCost": 0,
+      "range": "%13–15,3",
+      "note": "İşlem ücreti %6,5 + ödeme ücreti %6,5 + 14 TL + düzenleyici ücret %2,27 + ilan ücreti ~0,20 $. Yurt dışı kargo ayrıca."
+    },
+    {
+      "name": "Hepsiburada",
+      "commissionPct": 18,
+      "fixedFee": 11.4,
+      "shippingCost": 0,
+      "range": "%8–23",
+      "note": "Komisyon kategoriye göre değişir; sipariş başı hizmet bedeli ~11 TL. Kargo anlaşmanıza göre."
+    },
+    {
+      "name": "n11",
+      "commissionPct": 15.8,
+      "fixedFee": 0,
+      "shippingCost": 0,
+      "range": "%5–25",
+      "note": "Kategori komisyonu + %0,67 pazaryeri hizmet bedeli (KDV dahil ~%0,8)."
+    },
+    {
+      "name": "Çiçeksepeti",
+      "commissionPct": 20,
+      "fixedFee": 0,
+      "shippingCost": 0,
+      "range": "%12–25",
+      "note": "Hediyelik/dekorasyon kategorilerinde yaygın oran."
+    },
+    {
+      "name": "Amazon Türkiye",
+      "commissionPct": 15,
+      "fixedFee": 0,
+      "shippingCost": 0,
+      "range": "%7–20",
+      "note": "Kategoriye göre değişir; ev ve mutfak ~%15."
+    }
+  ]
+}
