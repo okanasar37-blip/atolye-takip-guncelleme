@@ -309,15 +309,28 @@ async function scrapeSitemapStore(store, robotsRulesList, robotsTxt, max, log) {
   log(`${store.id}: ${urls.length} aday sayfa`)
   const items = []
   let failed = 0
+  const again = []
+  const take = (r, u) => {
+    const it = parseProductPage(r.text, u)
+    if (it && looksLikeSpool(it.n)) items.push(it)
+  }
   for (const u of urls.slice(0, max)) {
     const r = await get(u)
     await sleep(DELAY_MS)
-    if (!r.ok) {
-      failed++
-      continue
+    if (r.ok) take(r, u)
+    // kaldırılmış ürün (404/410) tekrar denenmez; yoğunluk ya da bağlantı hatası sonda bir kez daha
+    else if (r.status !== 404 && r.status !== 410) again.push(u)
+    else failed++
+  }
+  if (again.length) {
+    log(`${store.id}: ${again.length} sayfa yavaşça yeniden deneniyor`)
+    await sleep(30_000)
+    for (const u of again) {
+      const r = await get(u)
+      await sleep(DELAY_MS * 3)
+      if (r.ok) take(r, u)
+      else failed++
     }
-    const it = parseProductPage(r.text, u)
-    if (it && looksLikeSpool(it.n)) items.push(it)
   }
   log(`${store.id}: ${items.length} ürün (${failed} sayfa alınamadı)`)
   return items
