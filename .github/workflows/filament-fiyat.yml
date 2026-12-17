@@ -1,0 +1,36 @@
+# Her sabah filament fiyat listesini toplar ve filament-fiyatlari.json olarak bu depoya yazar.
+# Atölye Takip programı listeyi buradan indirir; programlar mağazalara bağlanmaz.
+name: Filament fiyatları
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # 06:00 (Türkiye saati)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: filament-fiyat
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fiyatları topla
+        run: node scripts/filament-fiyat.mjs --out filament-fiyatlari.json
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add filament-fiyatlari.json
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -m "Filament fiyatları $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
