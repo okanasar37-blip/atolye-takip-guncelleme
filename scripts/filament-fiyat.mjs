@@ -289,7 +289,8 @@ async function scrapeShopify(store, log) {
         if (old !== null && (old <= price * 1.01 || old > price * 2)) old = null
         const vt = decode(v.title)
         items.push({
-          u: `${store.url}/products/${pr.handle}${pr.variants.length > 1 ? `?variant=${v.id}` : ''}`,
+          // variant numarası her zaman: program bununla sepete ekli link kurar (/cart/numara:adet)
+          u: `${store.url}/products/${pr.handle}?variant=${v.id}`,
           n: vt && vt !== 'Default Title' ? `${title} ${vt}` : title,
           b: pr.vendor ? decode(pr.vendor) : null,
           p: round2(price),
@@ -345,7 +346,8 @@ export function withHistory(items, prev, nowIso) {
   const gap = prevDay ? Math.max(0, daysBetween(prevDay, today)) : 0
   const old = new Map((prev?.items ?? []).map((i) => [`${i.s}|${i.u}`, i]))
   return items.map((it) => {
-    const before = old.get(`${it.s}|${it.u}`)
+    // eski listelerde tek seçenekli Shopify ürünlerinin adresinde ?variant= yoktu: geçmiş kaybolmasın
+    const before = old.get(`${it.s}|${it.u}`) ?? old.get(`${it.s}|${it.u.replace(/\?variant=\d+$/, '')}`)
     let h = Array.isArray(before?.h) ? before.h.slice() : []
     if (before && gap === 0) h.pop()
     else for (let i = 1; i < gap; i++) h.push(null)
@@ -397,6 +399,8 @@ async function main() {
       name: r.store.name,
       url: r.store.url,
       freeShipping: r.freeShip ?? prevStore?.freeShipping ?? null,
+      // Shopify: ürünler tek linkle sepete eklenebilir
+      cart: r.store.shopify ? 'shopify' : null,
       count: list.length,
       inStock: list.filter((i) => i.st !== false).length,
       updatedAt: stale ? prevStore.updatedAt : nowIso,
